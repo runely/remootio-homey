@@ -4,24 +4,25 @@
 name: Node.js CI
 
 on:
-  push:
+  pull_request:
+    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [22.x]
+        node-version: [22.x] # Needs to follow the Node.js version used on Homey
         # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
     steps:
-    - uses: actions/checkout@v6
-    - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v6
-      with:
-        node-version: ${{ matrix.node-version }}
-    - name: Install dependencies (CI)
-      run: npm ci
-    - name: Build (if present)
-      run: npm run build --if-present
-    - name: Test
-      run: npm test
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Install dependencies (CI)
+        run: npm ci --ignore-scripts
+      - name: Build (if present)
+        run: npm run build --if-present
+      - name: Test
+        run: npm test
