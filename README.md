@@ -12,12 +12,12 @@ If you are or want to use Device API, go to Device API instead
 - **Make sure your Remootio and Homey is on the same network / VLAN**
 - **The status sensor is installed and enabled in the Remootio app (Homey needs to know the current state of your gate/garage door)**
 - **A static/fixed IP address for your Remootio is recommended**
-- ***Output configuration* for your Remootio device *MUST* be set to one of these:**
-    - **Output 1: disabled Output 2: gate impulse control**
-    - **Output 1: gate impulse control Output 2: free relay output**
-    - **Output 1: free relay output Output 2: gate impulse control**
-    - **Output 1 & Output 2: gate impulse control**
-    - **Output 1: gate impulse control Output 2: disabled**
+- **_Output configuration_ for your Remootio device _MUST_ be set to one of these:**
+  - **Output 1: disabled Output 2: gate impulse control**
+  - **Output 1: gate impulse control Output 2: free relay output**
+  - **Output 1: free relay output Output 2: gate impulse control**
+  - **Output 1 & Output 2: gate impulse control**
+  - **Output 1: gate impulse control Output 2: disabled**
 
 #### Websocket API
 
@@ -30,6 +30,7 @@ Take a note of the `API Secret Key` and `API Auth Key` shown when enabling the A
 ##### Remootio (gate impulse control)
 
 This driver supports the following Output configurations:
+
 - **Output 1: disabled Output 2: gate impulse control**
 - **Output 1 & Output 2: gate impulse control**
 - **Output 1: gate impulse control Output 2: disabled**
@@ -37,6 +38,7 @@ This driver supports the following Output configurations:
 ##### Remootio (Output 1: gate impulse control, Output 2: free relay output)
 
 This driver supports the following Output configuration:
+
 - **Output 1: gate impulse control Output 2: free relay output**
 
 > Keep in mind that the `status sensor` only senses state changes on **Output 1**
@@ -46,6 +48,7 @@ This driver supports the following Output configuration:
 ##### Remootio (Output 1: free relay output, Output 2: gate impulse control)
 
 This driver supports the following Output configuration:
+
 - **Output 1: free relay output Output 2: gate impulse control**
 
 > Keep in mind that the `status sensor` only senses state changes on **Output 2**
@@ -71,6 +74,7 @@ If you have flipped the logic (in the Remootio app) used on the sensor connected
 ###### Troubleshooting
 
 First, consider this:
+
 ```
 The physical Remootio device:
 - does not use the `Websocket API` itself. This API is only used for 3.party apps/services who wants to talk to the device.
@@ -109,12 +113,12 @@ If you are or want to use Websocket API, go to Websocket API instead
 - **Your Remootio device is already set up**
 - **For the Device API your Homey and Remootio can be on different LAN's or WAN's**
 - **The status sensor is installed and enabled in the Remootio app (Homey needs to know the current state of your gate/garage door)**
-- ***Output configuration* for your Remootio device *MUST* be set to one of these:**
-    - **Output 1: disabled Output 2: gate impulse control**
-    - **Output 1: gate impulse control Output 2: free relay output**
-    - **Output 1: free relay output Output 2: gate impulse control**
-    - **Output 1 & Output 2: gate impulse control**
-    - **Output 1: gate impulse control Output 2: disabled**
+- **_Output configuration_ for your Remootio device _MUST_ be set to one of these:**
+  - **Output 1: disabled Output 2: gate impulse control**
+  - **Output 1: gate impulse control Output 2: free relay output**
+  - **Output 1: free relay output Output 2: gate impulse control**
+  - **Output 1 & Output 2: gate impulse control**
+  - **Output 1: gate impulse control Output 2: disabled**
 
 #### Device API
 
@@ -127,6 +131,7 @@ The Device API is hosted on Remootio's servers, so your Remootio device must hav
 :exclamation: If the gate/garage door is operated outside the Remootio app, the status in the Remootio app will NOT reflect this until it's been toggled in the Remootio app in Homey, or when the automatic query status is run (if enabled)
 
 To allow the Device API to control your Remootio device you must set up an App-Free key through the Remootio app on your phone:
+
 - Go to shared keys
 - Click `Share a new key` and choose `Share unique key (recommended)`
 - Give the key a meaningful name
@@ -158,7 +163,7 @@ Number of hours between each query for gate/garage door status. Set to 0 to disa
 - `Device doesn't change status when gate/garage door is opened/closed externally (by button or Remootio app etc.)`
   1. This is by design. The device API is limited to 300 requests per 20 days, so in order not to go beyond the limit, the device status is not updated automatically but only when the device status changes from the Remootio app in Homey
 - `Device not found in pairing`
-  1. Make sure your Remootio device is successfully setup 
+  1. Make sure your Remootio device is successfully setup
   2. Make sure you have enabled Wi-Fi on your Remootio device
   3. Make sure you have successfully created an App-Free key, and that key's `token` value is actually used in the Remootio app in Homey (Repair)
   4. Make sure your Remootio device isn't already added as a device in Homey (serial number on the device is used as an identifier, and will only be allowed to be added once)
@@ -176,6 +181,8 @@ For any other issues, see [Remootio Installation Guide](https://documents.remoot
 
 ## Changelog
 
+- 2.0.7
+  - Dependency updates
 - 2.0.6
   - Dependency updates
   - Dev dependency updates
@@ -259,7 +266,7 @@ For any other issues, see [Remootio Installation Guide](https://documents.remoot
   - Added possibility to control `gate impulse control` as well as `free relay output` -> [Issue #27](https://github.com/runely/remootio-homey/issues/27)
     - Added driver `Remootio (Output 1: gate impulse control, Output 2: free relay output)`
     - Added driver `Remootio (Output 1: free relay output, Output 2: gate impulse control)`
-    - Renamed default driver to `Remootio (gate impulse control)`. ***This has no impact on existing devices***
+    - Renamed default driver to `Remootio (gate impulse control)`. _**This has no impact on existing devices**_
   - Dependency updates
 - 1.3.2
   - Dependency updates
