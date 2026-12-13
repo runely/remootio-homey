@@ -1,6 +1,6 @@
 {
   "name": "no.runely.remootio",
-  "version": "2.0.6",
+  "version": "2.0.7",
   "main": "app.js",
   "repository": {
     "url": "https://github.com/runely/remootio-homey"
