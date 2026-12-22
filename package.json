@@ -19,7 +19,7 @@
     "homey-publish": "npm run test && homey app publish"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.12",
     "@types/homey": "npm:homey-apps-sdk-v3-types@^1.8.4",
     "@types/node": "^26.6.11"
   },
