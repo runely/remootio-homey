@@ -181,6 +181,8 @@ For any other issues, see [Remootio Installation Guide](https://documents.remoot
 
 ## Changelog
 
+- 2.0.8
+  - Dev dependency updates
 - 2.0.7
   - Dependency updates
 - 2.0.6
